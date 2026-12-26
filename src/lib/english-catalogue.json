@@ -1185,5 +1185,21 @@
   "وجهان متقابلان: رأس من خلايا جامدة، ورأس تنمو فيه أغصان ذهبية": "Two facing profiles: one head of rigid cells, one in which golden branches grow",
   "الرحلة": "The journey",
   "اختر رحلتك": "Choose your journey",
-  "طوكيو، اليابان.": "Tokyo, Japan."
+  "طوكيو، اليابان.": "Tokyo, Japan.",
+  "قاعدة البيانات والحسابات": "Database and accounts",
+  "الدخول بحساب خارجي": "Sign-in with an external account",
+  "البريد والاسم والصورة من ذلك الحساب.": "Email, name and picture from that account.",
+  "المحادثة المباشرة": "Live chat",
+  "الذكاء الاصطناعي": "Artificial intelligence",
+  "المقاطع المرئية": "Videos",
+  "عرض المقاطع المضمّنة في الصفحات.": "Showing videos embedded in pages.",
+  "الاستضافة والحماية": "Hosting and protection",
+  "تشغيل الموقع وحمايته، والتحقق من أن الزائر إنسان.": "Running and protecting the site, and checking that visitors are human.",
+  "اليابان.": "Japan.",
+  "خارج المملكة.": "Outside the Kingdom.",
+  "شبكة عالمية، والولايات المتحدة.": "A global network, and the United States.",
+  "نستعين بخدمات لتشغيل الموقع، وبعضها يعالج البيانات خارج المملكة. لا نبيع بياناتك ولا نشاركها لأغراض إعلانية. ونعمل على حماية بياناتك وخصوصيتك.": "We rely on services to run the site, and some of them process data outside the Kingdom. We never sell your data or share it for advertising, and we work to protect your data and your privacy.",
+  "لا نستخدم ملفات تعريف ارتباط للتتبع أو الإعلانات. يحفظ متصفحك جلسة تسجيل الدخول وتفضيلاتك محليًا فقط. المقاطع المرئية المضمّنة تُحمَّل من مزوّدها، فيصل إليه عنوان IP حين تعرض صفحة فيها مقطع.": "We use no tracking or advertising cookies. Your browser keeps your sign-in session and preferences locally only. Embedded videos load from their provider, which receives your IP address when you view a page with a video.",
+  "تُرسل رسائلك إلى خدمة ذكاء اصطناعي خارجية لتوليد الرد، ولا نحفظ نصها.": "Your messages are sent to an external AI service to generate the reply; we do not store their text.",
+  "إجابات آلية قد تخطئ؛ النص الأصلي هو المرجع. لا نحفظها على الخادم.": "Automated answers that may make mistakes; the original text is the reference. They are not saved on the server."
 }

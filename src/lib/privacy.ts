@@ -5,15 +5,16 @@ export const PRIVACY_EMAIL='kumeelalnahab@gmail.com'
 export const CONSENT_LABEL='قرأت سياسة الخصوصية وأوافق على معالجة بياناتي كما وردت فيها.'
 export const DELETE_PHRASE='احذف حسابي'
 
+// Services are disclosed by role and region, as the law asks; vendor names live only in the
+// internal record (docs/privacy/processing-records.md).
 export type Processor={name:string;purpose:string;data:string;location:string}
 export const processors:Processor[]=[
- {name:'Supabase',purpose:'الحسابات وتسجيل الدخول وحفظ المساهمات والتعليقات وطلبات المعلمين.',data:'البريد الإلكتروني وكلمة المرور المشفّرة وما تكتبه في الموقع.',location:'طوكيو، اليابان.'},
- {name:'Google',purpose:'تسجيل الدخول بحساب Google لمن يختاره.',data:'البريد والاسم والصورة من حساب Google.',location:'خوادم Google خارج المملكة.'},
- {name:'Stream',purpose:'محادثة المجلس المباشرة للأعضاء.',data:'معرّف حسابك والاسم الذي تختاره ورسائلك في المجلس.',location:'الولايات المتحدة.'},
- {name:'Google Gemini',purpose:'توليد ردود محاور الكتابات.',data:'نص الأسئلة التي تكتبها في المحادثة فقط، دون اسم أو بريد.',location:'خوادم Google خارج المملكة.'},
- {name:'YouTube',purpose:'عرض المقاطع المضمّنة من youtube-nocookie.com.',data:'عنوان IP وبيانات المتصفح التقنية حين تُعرض صفحة فيها مقطع.',location:'خوادم Google خارج المملكة.'},
- {name:'Cloudflare',purpose:'استضافة الموقع وحمايته، والتحقق من أن الزائر إنسان (Turnstile)، وتوليد ردود المحاور احتياطيًا (Workers AI).',data:'عنوان IP وبيانات المتصفح التقنية، ونص أسئلة المحاور حين يُستعمل احتياطيًا.',location:'شبكة عالمية.'},
- {name:'Vercel',purpose:'استضافة بعض خدمات الموقع.',data:'عنوان IP وبيانات الطلب التقنية.',location:'الولايات المتحدة.'},
+ {name:'قاعدة البيانات والحسابات',purpose:'الحسابات وتسجيل الدخول وحفظ المساهمات والتعليقات وطلبات المعلمين.',data:'البريد الإلكتروني وكلمة المرور المشفّرة وما تكتبه في الموقع.',location:'اليابان.'},
+ {name:'الدخول بحساب خارجي',purpose:'تسجيل الدخول بحساب Google لمن يختاره.',data:'البريد والاسم والصورة من ذلك الحساب.',location:'خارج المملكة.'},
+ {name:'المحادثة المباشرة',purpose:'محادثة المجلس المباشرة للأعضاء.',data:'معرّف حسابك والاسم الذي تختاره ورسائلك في المجلس.',location:'الولايات المتحدة.'},
+ {name:'الذكاء الاصطناعي',purpose:'توليد ردود محاور الكتابات.',data:'نص الأسئلة التي تكتبها في المحادثة فقط، دون اسم أو بريد.',location:'خارج المملكة.'},
+ {name:'المقاطع المرئية',purpose:'عرض المقاطع المضمّنة في الصفحات.',data:'عنوان IP وبيانات المتصفح التقنية حين تُعرض صفحة فيها مقطع.',location:'خارج المملكة.'},
+ {name:'الاستضافة والحماية',purpose:'تشغيل الموقع وحمايته، والتحقق من أن الزائر إنسان.',data:'عنوان IP وبيانات المتصفح التقنية.',location:'شبكة عالمية، والولايات المتحدة.'},
 ]
 
 export const dataCollected:{what:string;why:string;kept:string}[]=[

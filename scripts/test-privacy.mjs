@@ -12,7 +12,11 @@ try{
  await test('Privacy: page renders with version, contact and every processor',()=>{
   const html=render(initialContent,'/privacy')
   for(const text of ['سياسة الخصوصية','2026-12-27','kumeelalnahab@gmail.com'])assert.ok(html.includes(text),text)
-  assert.deepEqual(privacy.processors.map(p=>p.name),['Supabase','Google','Stream','Google Gemini','YouTube','Cloudflare','Vercel'])
+  assert.equal(privacy.processors.length,6,'Six categories of service, named by role')
+  const vendors=['Supabase','Stream','Gemini','YouTube','Cloudflare','Vercel','Turnstile','Workers AI','hCaptcha']
+  const main=html.slice(html.indexOf('<main'),html.indexOf('</main>'))
+  for(const v of vendors)assert.ok(!main.includes(v),`Policy names a vendor: ${v}`)
+  assert.ok(html.includes('لا نبيع بياناتك ولا نشاركها لأغراض إعلانية. ونعمل على حماية بياناتك وخصوصيتك.'),'The owner pledge')
   for(const p of privacy.processors)assert.ok(html.includes(p.name),p.name)
  })
 
@@ -22,8 +26,7 @@ try{
   assert.ok(!html.includes('لا نحفظ عناوين IP كما هي'),'Auth and hosting logs do keep raw IPs')
   assert.ok(!html.includes('حتى تحذفها أو تحذف حسابك'),'Members cannot delete single contributions themselves')
   assert.ok(!html.includes('إلا بعد أن تضغط عليها'),'Embedded YouTube players load without a click')
-  for(const text of ['youtube-nocookie.com','الاسم والصورة من حساب Google'])assert.ok(html.includes(text),text)
-  assert.ok(html.includes('طوكيو، اليابان.'),'The confirmed Supabase region is disclosed')
+  for(const text of ['الاسم والصورة من حساب Google','اليابان'])assert.ok(html.includes(text),text)
   assert.ok(!html.includes('مكان الحفظ'),'The data table stays short; locations live in the services list')
  })
 
@@ -67,7 +70,7 @@ try{
 
  await test('Privacy: data notices beside the reader chat and comment form',async()=>{
   const chat=await readFile(new URL('../src/components/ReaderChat.tsx',import.meta.url),'utf8')
-  assert.match(chat,/Google Gemini/);assert.match(chat,/href="\/privacy"/)
+  assert.match(chat,/خدمة ذكاء اصطناعي خارجية/);assert.match(chat,/href="\/privacy"/)
   const community=await readFile(new URL('../src/components/CommunityPage.tsx',import.meta.url),'utf8')
   assert.match(community,/يظهر اسمك ونص تعليقك علنًا بعد المراجعة\./);assert.match(community,/href="\/privacy"/)
  })
