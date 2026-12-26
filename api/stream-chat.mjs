@@ -32,6 +32,8 @@ async function verifyMember({authorization,fetcher,config=supabaseConfig}){
  const user=await response.json()
  if(typeof user?.id!=='string'||!/^[0-9a-f-]{36}$/i.test(user.id))return {status:401,error:'انتهت جلسة الدخول. سجّل الدخول مجددًا.'}
  if(!user.email_confirmed_at)return {status:403,error:'أكّد بريدك الإلكتروني أولًا لتنضم إلى المجلس.'}
+ // Mirrors hasConsent in src/lib/privacy.ts: consent is recorded once per account.
+ if(typeof user.user_metadata?.privacy_consent_at!=='string')return {status:403,error:'وافق على سياسة الخصوصية من مساحة العضو أولًا.'}
  return {user}
 }
 

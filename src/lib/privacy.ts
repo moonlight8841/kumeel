@@ -23,3 +23,8 @@ export const dataCollected:{what:string;why:string;where:string;kept:string}[]=[
  {what:'أسئلة محاور الكتابات',why:'الرد على سؤالك من كتابات الموقع.',where:'Google Gemini',kept:'لا نحفظ نصها.'},
  {what:'بصمة مشفّرة لعنوان IP',why:'منع الإفراط في استخدام المحاور.',where:'Supabase',kept:'سجل يومي للحدّ من الاستخدام.'},
 ]
+
+type MaybeUser={user_metadata?:Record<string,unknown>}|null|undefined
+// Consent is recorded once per account in Supabase user_metadata. api/stream-chat.mjs mirrors this check.
+export function hasConsent(user:MaybeUser):boolean{return typeof user?.user_metadata?.privacy_consent_at==='string'}
+export function consentMetadata(now:Date):{privacy_consent_at:string;privacy_version:string}{return {privacy_consent_at:now.toISOString(),privacy_version:POLICY_VERSION}}

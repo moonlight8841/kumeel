@@ -1125,5 +1125,16 @@
   "نقيّد الوصول إلى البيانات بصلاحيات في قاعدة البيانات، ولا نحفظ عناوين IP كما هي. إن وقع تسرّب قد يضرّ بك فسنبلغ سدايا خلال 72 ساعة من علمنا به، ونبلغك دون تأخير.": "Database permissions restrict access to your data, and we never store raw IP addresses. If a breach that could harm you occurs, we will notify SDAIA within 72 hours of becoming aware of it and tell you without delay.",
   "تحديث هذه السياسة": "Changes to this policy",
   "إن غيّرنا هذه السياسة تغييرًا جوهريًا فسنحدّث تاريخها أعلاه ونُعلم الأعضاء بذلك.": "If we change this policy materially, we will update the date above and let members know.",
-  "كيف تجمع منصة كميل بياناتك الشخصية وتستخدمها وتحميها، وحقوقك وفق نظام حماية البيانات الشخصية.": "How the Kumeel platform collects, uses and protects your personal data, and your rights under the Personal Data Protection Law."
+  "كيف تجمع منصة كميل بياناتك الشخصية وتستخدمها وتحميها، وحقوقك وفق نظام حماية البيانات الشخصية.": "How the Kumeel platform collects, uses and protects your personal data, and your rights under the Personal Data Protection Law.",
+  "قرأت سياسة الخصوصية وأوافق على معالجة بياناتي كما وردت فيها.": "I have read the privacy policy and agree to my data being processed as it describes.",
+  "اقرأ سياسة الخصوصية ↗": "Read the privacy policy ↗",
+  "قبل أن تبدأ": "Before you begin",
+  "خصوصيتك أولًا.": "Your privacy comes first.",
+  "نحتاج موافقتك الصريحة قبل أن نحفظ ما تكتبه في مساحة العضو. اقرأ ما نجمعه ولماذا وأين يُحفظ، ثم قرّر.": "We need your explicit consent before we store what you write in the member space. Read what we collect, why and where it is stored, then decide.",
+  "أوافق وأتابع ←": "I agree, continue →",
+  "لا أوافق — تسجيل الخروج": "I do not agree — sign out",
+  "تعذّر حفظ موافقتك. حاول مجددًا.": "Could not save your consent. Please try again.",
+  "يظهر اسمك ونص تعليقك علنًا بعد المراجعة.": "Your name and comment appear publicly after review.",
+  "تُرسل رسائلك إلى خدمة Google Gemini لتوليد الرد، ولا نحفظ نصها.": "Your messages are sent to Google Gemini to generate the reply; we do not store their text.",
+  "وافق على سياسة الخصوصية من مساحة العضو أولًا.": "Accept the privacy policy in the member space first."
 }

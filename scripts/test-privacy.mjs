@@ -34,4 +34,30 @@ try{
   const html=render(initialContent,'/privacy')
   for(const text of ['30 يومًا','احذف حسابي','72 ساعة'])assert.ok(html.includes(text),text)
  })
+ await test('Privacy: consent helpers',()=>{
+  assert.equal(privacy.hasConsent(null),false)
+  assert.equal(privacy.hasConsent({user_metadata:{}}),false)
+  assert.equal(privacy.hasConsent({user_metadata:{privacy_consent_at:'2026-12-27T00:00:00.000Z'}}),true)
+  assert.deepEqual(privacy.consentMetadata(new Date('2026-12-27T00:00:00Z')),{privacy_consent_at:'2026-12-27T00:00:00.000Z',privacy_version:'2026-12-27'})
+ })
+
+ await test('Privacy: signup and the member gate ask for unchecked consent',async()=>{
+  for(const file of ['../src/components/LoginForm.tsx','../src/components/ConsentGate.tsx']){
+   const source=await readFile(new URL(file,import.meta.url),'utf8')
+   assert.match(source,/CONSENT_LABEL/,file)
+   assert.match(source,/type="checkbox"/,file)
+   assert.doesNotMatch(source,/defaultChecked|checked=\{true\}/,file)
+  }
+  const login=await readFile(new URL('../src/components/LoginForm.tsx',import.meta.url),'utf8')
+  assert.match(login,/data:consentMetadata\(new Date\(\)\)/)
+  const member=await readFile(new URL('../src/components/MemberSpace.tsx',import.meta.url),'utf8')
+  assert.match(member,/!hasConsent\(user\)/,'Google and older accounts meet the consent gate')
+ })
+
+ await test('Privacy: data notices beside the reader chat and comment form',async()=>{
+  const chat=await readFile(new URL('../src/components/ReaderChat.tsx',import.meta.url),'utf8')
+  assert.match(chat,/Google Gemini/);assert.match(chat,/href="\/privacy"/)
+  const community=await readFile(new URL('../src/components/CommunityPage.tsx',import.meta.url),'utf8')
+  assert.match(community,/يظهر اسمك ونص تعليقك علنًا بعد المراجعة\./);assert.match(community,/href="\/privacy"/)
+ })
 }finally{await server.close()}

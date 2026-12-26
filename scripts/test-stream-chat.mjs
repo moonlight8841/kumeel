@@ -5,7 +5,7 @@ import {createHandler,cleanName,signJwt,MAJLIS,STREAM_BASE,VIDEO_BASE} from '../
 import {MAJLIS_CALL,majlisCallType} from '../api/stream-video-config.mjs'
 
 const env={STREAM_API_KEY:'testkey123',STREAM_API_SECRET:'test-secret-value'}
-const member={id:'11111111-2222-3333-4444-555555555555',email:'reader@example.com',email_confirmed_at:'2026-01-01T00:00:00Z'}
+const member={id:'11111111-2222-3333-4444-555555555555',email:'reader@example.com',email_confirmed_at:'2026-01-01T00:00:00Z',user_metadata:{privacy_consent_at:'2026-01-01T00:00:00.000Z',privacy_version:'2026-12-27'}}
 const auth='Bearer '+'a'.repeat(40)
 function respond(){const r={statusCode:0,headers:{},body:null,setHeader(k,v){this.headers[k]=v;return this},status(s){this.statusCode=s;return this},json(v){this.body=v;return this}};return r}
 function fakeFetch({user=member,streamStatus=200}={}){
@@ -35,6 +35,14 @@ test('Stream chat: refuses without server configuration, POST or a signed-in con
  assert.equal((await run(createHandler({env,fetcher:unconfirmed.fetcher}))).statusCode,403)
  assert.ok(!unconfirmed.calls.some(c=>c.url.startsWith(STREAM_BASE)),'No Stream call before membership is proven')
  assert.equal((await run(createHandler({env,fetcher:fakeFetch().fetcher}),{body:JSON.stringify({name:'<x>'})})).statusCode,400)
+})
+
+test('Stream chat: refuses members without privacy consent',async()=>{
+ const noConsent=fakeFetch({user:{...member,user_metadata:{}}})
+ const res=await run(createHandler({env,fetcher:noConsent.fetcher,limits:new Map()}))
+ assert.equal(res.statusCode,403)
+ assert.ok(JSON.stringify(res.body).includes('سياسة الخصوصية'),'Error points to the privacy policy')
+ assert.ok(!noConsent.calls.some(c=>c.url.startsWith(STREAM_BASE)),'No Stream call before consent')
 })
 
 test('Stream chat: issues a signed, expiring member token and adds the member to the majlis',async()=>{
