@@ -1136,5 +1136,19 @@
   "تعذّر حفظ موافقتك. حاول مجددًا.": "Could not save your consent. Please try again.",
   "يظهر اسمك ونص تعليقك علنًا بعد المراجعة.": "Your name and comment appear publicly after review.",
   "تُرسل رسائلك إلى خدمة Google Gemini لتوليد الرد، ولا نحفظ نصها.": "Your messages are sent to Google Gemini to generate the reply; we do not store their text.",
-  "وافق على سياسة الخصوصية من مساحة العضو أولًا.": "Accept the privacy policy in the member space first."
+  "وافق على سياسة الخصوصية من مساحة العضو أولًا.": "Accept the privacy policy in the member space first.",
+  "بياناتك وحقوقك": "Your data and rights",
+  "يمكنك تنزيل نسخة من كل ما نحفظه عنك، أو حذف حسابك نهائيًا.": "You can download a copy of everything we hold about you, or delete your account for good.",
+  "نزّل بياناتي": "Download my data",
+  "احذف حسابي": "Delete my account",
+  "الحذف نهائي ولا يمكن التراجع عنه.": "Deletion is permanent and cannot be undone.",
+  "سيُحذف حسابك وكل مساهماتك وتعليقاتك، بما فيها المنشورة، وصفحتك كمعلم إن وُجدت، ورسائلك في المجلس.": "Your account and all your contributions and comments, published ones included, your teacher page if you have one, and your majlis messages will be deleted.",
+  "اكتب «احذف حسابي» للتأكيد": "Type “احذف حسابي” to confirm",
+  "جارٍ الحذف…": "Deleting…",
+  "احذف حسابي نهائيًا": "Delete my account permanently",
+  "حُذف حسابك وكل بياناتك.": "Your account and all your data have been deleted.",
+  "شكرًا لأنك كنت معنا.": "Thank you for being with us.",
+  "نُزّلت بياناتك في ملف kumeel-my-data.json.": "Your data was downloaded as kumeel-my-data.json.",
+  "تعذّر تجهيز بياناتك. حاول مجددًا أو راسلنا.": "Could not prepare your data. Try again or write to us.",
+  "تعذّر حذف الحساب. حاول مجددًا أو راسلنا لنحذفه يدويًا.": "Could not delete the account. Try again or write to us and we will delete it manually."
 }

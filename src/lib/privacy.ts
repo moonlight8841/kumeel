@@ -28,3 +28,14 @@ type MaybeUser={user_metadata?:Record<string,unknown>}|null|undefined
 // Consent is recorded once per account in Supabase user_metadata. api/stream-chat.mjs mirrors this check.
 export function hasConsent(user:MaybeUser):boolean{return typeof user?.user_metadata?.privacy_consent_at==='string'}
 export function consentMetadata(now:Date):{privacy_consent_at:string;privacy_version:string}{return {privacy_consent_at:now.toISOString(),privacy_version:POLICY_VERSION}}
+
+type ExportUser={id:string;email?:string;created_at?:string;user_metadata?:Record<string,unknown>}
+type ExportRows={submissions:unknown[];comments:unknown[];teacherApplication:unknown|null}
+// The PDPL right of access: everything the member can see about themselves, in one portable file.
+export function buildExport(user:ExportUser,rows:ExportRows,now:Date){
+ return {
+  exported_at:now.toISOString(),policy_version:POLICY_VERSION,
+  account:{id:user.id,email:user.email??null,created_at:user.created_at??null,consent:user.user_metadata?.privacy_consent_at??null},
+  submissions:rows.submissions,comments:rows.comments,teacher_application:rows.teacherApplication,
+ }
+}

@@ -45,6 +45,23 @@ test('Stream chat: refuses members without privacy consent',async()=>{
  assert.ok(!noConsent.calls.some(c=>c.url.startsWith(STREAM_BASE)),'No Stream call before consent')
 })
 
+test('Stream chat: delete action hard-deletes the member and survives Stream failure',async()=>{
+ const del=body=>({body:JSON.stringify(body)})
+ // Deleting needs only a signed-in account: unconfirmed or unconsented members may still leave.
+ const ok=fakeFetch({user:{...member,email_confirmed_at:null,user_metadata:{}},streamStatus:201})
+ const res=await run(createHandler({env,fetcher:ok.fetcher,limits:new Map()}),del({action:'delete'}))
+ assert.equal(res.statusCode,200)
+ assert.deepEqual(res.body.data,{deleted:true})
+ const calls=ok.calls.filter(c=>c.url.startsWith(STREAM_BASE))
+ assert.deepEqual(calls.map(c=>new URL(c.url).pathname),['/users/delete'])
+ assert.deepEqual(JSON.parse(calls[0].init.body),{user_ids:[member.id],user:'hard',messages:'hard'})
+ const down=fakeFetch({streamStatus:500})
+ const failed=await run(createHandler({env,fetcher:down.fetcher,limits:new Map()}),del({action:'delete'}))
+ assert.equal(failed.statusCode,200)
+ assert.deepEqual(failed.body.data,{deleted:false})
+ assert.equal((await run(createHandler({env,fetcher:fakeFetch({user:null}).fetcher}),del({action:'delete'}))).statusCode,401)
+})
+
 test('Stream chat: issues a signed, expiring member token and adds the member to the majlis',async()=>{
  const {fetcher,calls}=fakeFetch()
  const res=await run(createHandler({env,fetcher,clock:()=>1_800_000_000_000,limits:new Map()}))

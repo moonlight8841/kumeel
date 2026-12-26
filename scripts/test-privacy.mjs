@@ -60,4 +60,25 @@ try{
   const community=await readFile(new URL('../src/components/CommunityPage.tsx',import.meta.url),'utf8')
   assert.match(community,/يظهر اسمك ونص تعليقك علنًا بعد المراجعة\./);assert.match(community,/href="\/privacy"/)
  })
+ await test('Privacy: export bundles account and rows',()=>{
+  const out=privacy.buildExport({id:'u1',email:'a@b.c',created_at:'x',user_metadata:{privacy_consent_at:'t'}},{submissions:[1],comments:[2],teacherApplication:null},new Date('2026-12-27T00:00:00Z'))
+  assert.deepEqual(out,{exported_at:'2026-12-27T00:00:00.000Z',policy_version:'2026-12-27',account:{id:'u1',email:'a@b.c',created_at:'x',consent:'t'},submissions:[1],comments:[2],teacher_application:null})
+  assert.deepEqual(privacy.buildExport({id:'u2'},{submissions:[],comments:[],teacherApplication:null},new Date(0)).account,{id:'u2',email:null,created_at:null,consent:null})
+ })
+
+ await test('Privacy: migration grants delete only to authenticated',async()=>{
+  const sql=await readFile(new URL('../supabase/migrations/20261227120000_privacy_rights.sql',import.meta.url),'utf8')
+  assert.match(sql,/security definer set search_path=''/)
+  assert.match(sql,/grant execute on function public\.kumeel_delete_my_account\(text\) to authenticated/)
+  assert.match(sql,/revoke all on function public\.kumeel_delete_my_account\(text\) from public, anon/)
+  assert.ok(sql.includes(`'${privacy.DELETE_PHRASE}'`),'SQL and UI share the confirmation phrase')
+ })
+
+ await test('Privacy: member space offers export and deletion',async()=>{
+  const member=await readFile(new URL('../src/components/MemberSpace.tsx',import.meta.url),'utf8')
+  assert.match(member,/<PrivacyRights/)
+  const rights=await readFile(new URL('../src/components/PrivacyRights.tsx',import.meta.url),'utf8')
+  assert.match(rights,/kumeel_delete_my_account/);assert.match(rights,/action:'delete'/);assert.match(rights,/kumeel-my-data\.json/)
+  assert.match(rights,/disabled=\{[^}]*DELETE_PHRASE/,'Delete stays disabled until the phrase is typed')
+ })
 }finally{await server.close()}
