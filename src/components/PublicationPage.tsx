@@ -17,6 +17,7 @@ import { BookLibrary } from './BookLibrary'
 import {TextDocument} from './TextDocument'
 import {PrivacyPolicy} from './PrivacyPolicy'
 import {JourneyCrumb,NextStation} from './JourneyNav'
+import {StationPage} from './StationPage'
 import {resolveLocalePath} from '../lib/i18n'
 
 function Video({ url, title }: { url: string; title: string }) {
@@ -36,6 +37,7 @@ export function PublicationPage({ content, info }: { content: Content; info: Pag
     {info.kind==='community'&&<CommunityPage/>}
     {info.kind==='member'&&<MemberSpace/>}
     {info.kind==='privacy'&&<PrivacyPolicy/>}
+    {info.kind==='station'&&info.station&&<StationPage station={info.station} content={content}/>}
     {info.kind==='explore'&&<Explore content={content}/>}
     {info.kind==='writings'&&<WritingsIndex content={content}/>}
     {info.kind === 'observatory' && <ThoughtSpace content={content} section="observatory" />}

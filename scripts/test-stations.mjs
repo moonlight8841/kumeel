@@ -35,4 +35,34 @@ try{
   const privacy=render(initialContent,'/privacy')
   assert.ok(!privacy.includes('journey-crumb'),'Pages outside the journey show no crumb')
  })
+ const {publicPaths}=await server.ssrLoadModule('/src/lib/pages.ts')
+ const main=html=>html.slice(html.indexOf('<main'),html.indexOf('</main>'))
+
+ await test('Stations: each station has a public page in both editions',()=>{
+  const paths=publicPaths(initialContent)
+  for(const p of ['/read','/think','/talk','/en/read','/en/think','/en/talk'])assert.ok(paths.includes(p),p)
+ })
+
+ await test('Stations: a station page lists its sections and where to start',()=>{
+  const html=main(render(initialContent,'/think'))
+  assert.ok(html.includes('فكّر وافهم'))
+  for(const href of ['/observatory','/explore'])assert.ok(html.includes(`href="${href}"`),href)
+  assert.match(html,/class="[^"]*station-start[^"]*" href="\/observatory"/,'Start here points to the first section')
+  assert.match(html,/src="\/images\/two-minds\.webp"/)
+ })
+
+ await test('Stations: empty featured items are left out, never faked',()=>{
+  const empty={...initialContent,writings:[],ideas:[],sessions:[]}
+  for(const p of ['/read','/think','/talk'])assert.ok(!main(render(empty,p)).includes('station-featured'),p)
+  const withWriting={...initialContent,writings:[{id:'w1',title:'نص مختار',category:'تأملات',text:'كلمات',publishedAt:'2026-12-01'}]}
+  assert.match(main(render(withWriting,'/read')),/station-featured[\s\S]*?href="\/writings\/w1"/)
+ })
+
+ await test('Stations: English station pages are fully English',()=>{
+  for(const p of ['/en/read','/en/think','/en/talk']){
+   const text=main(render(initialContent,p)).replace(/<[^>]+>/g,' ')
+   const arabic=text.match(/[^\s]*[ء-ي][^\s]*/g)
+   assert.equal(arabic,null,`${p}: ${arabic?.slice(0,4).join(' | ')}`)
+  }
+ })
 }finally{await server.close()}
