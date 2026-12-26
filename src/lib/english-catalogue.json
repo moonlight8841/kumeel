@@ -1103,7 +1103,6 @@
   "توليد ردود محاور الكتابات.": "Generating the writings guide's replies.",
   "نص الأسئلة التي تكتبها في المحادثة فقط، دون اسم أو بريد.": "Only the text of the questions you type, with no name or email.",
   "خوادم Google خارج المملكة.": "Google servers outside the Kingdom.",
-  "استضافة الموقع وحمايته والتحقق من أن الزائر إنسان (Turnstile).": "Hosting and protecting the site, and checking that visitors are human (Turnstile).",
   "عنوان IP وبيانات المتصفح التقنية.": "IP address and technical browser data.",
   "شبكة عالمية.": "Global network.",
   "استضافة بعض خدمات الموقع.": "Hosting some of the site's services.",
@@ -1135,7 +1134,6 @@
   "لا أوافق — تسجيل الخروج": "I do not agree — sign out",
   "تعذّر حفظ موافقتك. حاول مجددًا.": "Could not save your consent. Please try again.",
   "يظهر اسمك ونص تعليقك علنًا بعد المراجعة.": "Your name and comment appear publicly after review.",
-  "تُرسل رسائلك إلى خدمة Google Gemini لتوليد الرد، ولا نحفظ نصها.": "Your messages are sent to Google Gemini to generate the reply; we do not store their text.",
   "وافق على سياسة الخصوصية من مساحة العضو أولًا.": "Accept the privacy policy in the member space first.",
   "بياناتك وحقوقك": "Your data and rights",
   "يمكنك تنزيل نسخة من كل ما نحفظه عنك، أو حذف حسابك نهائيًا.": "You can download a copy of everything we hold about you, or delete your account for good.",
@@ -1150,5 +1148,9 @@
   "شكرًا لأنك كنت معنا.": "Thank you for being with us.",
   "نُزّلت بياناتك في ملف kumeel-my-data.json.": "Your data was downloaded as kumeel-my-data.json.",
   "تعذّر تجهيز بياناتك. حاول مجددًا أو راسلنا.": "Could not prepare your data. Try again or write to us.",
-  "تعذّر حذف الحساب. حاول مجددًا أو راسلنا لنحذفه يدويًا.": "Could not delete the account. Try again or write to us and we will delete it manually."
+  "تعذّر حذف الحساب. حاول مجددًا أو راسلنا لنحذفه يدويًا.": "Could not delete the account. Try again or write to us and we will delete it manually.",
+  "استضافة الموقع وحمايته، والتحقق من أن الزائر إنسان (Turnstile)، وتوليد ردود المحاور احتياطيًا (Workers AI).": "Hosting and protecting the site, checking that visitors are human (Turnstile), and generating the guide's replies as a fallback (Workers AI).",
+  "عنوان IP وبيانات المتصفح التقنية، ونص أسئلة المحاور حين يُستعمل احتياطيًا.": "IP address and technical browser data, and the text of guide questions when used as a fallback.",
+  "Google Gemini أو Cloudflare Workers AI": "Google Gemini or Cloudflare Workers AI",
+  "تُرسل رسائلك إلى Google Gemini، أو Cloudflare Workers AI احتياطيًا، لتوليد الرد، ولا نحفظ نصها.": "Your messages are sent to Google Gemini, or Cloudflare Workers AI as a fallback, to generate the reply; we do not store their text."
 }

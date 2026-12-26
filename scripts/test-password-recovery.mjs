@@ -13,6 +13,7 @@ try{
  const security=await server.ssrLoadModule('/src/lib/auth-security.ts')
  const mfaHelpers=await server.ssrLoadModule('/src/lib/mfa.ts')
  const bookHelpers=await server.ssrLoadModule('/src/books.ts')
+ const privacyHelpers=await server.ssrLoadModule('/src/lib/privacy.ts')
  const uploadedBook={url:'https://jigypvbqiuakdatkzoul.supabase.co/storage/v1/object/public/kumeel-books/books/test/book.pdf',bytes:12345}
  assert.equal(security.authCallbackFlow(''),'pkce')
  assert.equal(security.authCallbackFlow('#type=recovery'),'pkce')
@@ -57,6 +58,7 @@ try{
    if(id.endsWith('/cloud'))return {supabase:{auth},uploadBook:async()=>uploadedBook}
    if(id.endsWith('/books'))return bookHelpers
    if(id.endsWith('/mfa'))return mfaHelpers
+   if(id.endsWith('/privacy'))return privacyHelpers
    if(id.endsWith('/auth-security'))return {...security,captchaConfigured:true,googleConfigured:true}
    if(id.endsWith('/locale-ui'))return {L:new Proxy({},{get:(_,tag)=>tag})}
    if(id==='./AuthCaptcha')return {AuthCaptcha:'captcha'}
@@ -112,6 +114,7 @@ try{
  await submit(render(Login))
  assert.equal(calls.at(-1)[0],'signup')
  assert.equal(calls.at(-1)[1].options.emailRedirectTo,'https://kumeelalnahab.com/member')
+ assert.equal(calls.at(-1)[1].options.data.privacy_version,privacyHelpers.POLICY_VERSION,'Signup records consent with the policy version')
  resetCount=0
  const Reset=await load('src/components/PasswordResetForm.tsx','PasswordResetForm')
  states=[];let done=false
