@@ -1,13 +1,10 @@
 import {L} from '../lib/locale-ui'
 import type {ReactNode} from 'react'
-import {parseDocument} from '../lib/code-blocks'
-import {CodeBlock} from './CodeBlock'
 function inline(text:string):ReactNode[]{return text.split(/(\*\*[^*]+\*\*)/g).map((part,i)=>part.startsWith('**')&&part.endsWith('**')?<L.strong key={i}>{part.slice(2,-2)}</L.strong>:part)}
 export function TextDocument({text,format}:{text:string;format?:'plain'|'markdown'}){
  if(format!=='markdown')return <>{text.split('\n\n').map((p,i)=><L.p className="preserve-lines" key={i}>{p}</L.p>)}</>
- return <>{parseDocument(text).map((part,i)=>{
-  if(part.kind==='code')return <CodeBlock key={i} lang={part.lang} code={part.code}/>
-  const block=part.text
+ const blocks=text.split(/\n\s*\n/)
+ return <>{blocks.map((block,i)=>{
   const lines=block.split('\n')
   if(lines.every(line=>/^[-*] /.test(line)))return <L.ul key={i}>{lines.map((line,j)=><L.li key={j}>{inline(line.slice(2))}</L.li>)}</L.ul>
   if(lines.every(line=>/^> /.test(line)))return <L.blockquote className="document-quote" key={i}>{lines.map((line,j)=><L.p key={j}>{inline(line.slice(2))}</L.p>)}</L.blockquote>

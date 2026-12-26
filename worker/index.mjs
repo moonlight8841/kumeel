@@ -10,7 +10,6 @@ import {createHandler as createA2A} from '../api/a2a.mjs'
 import {createHandler as createMcp} from '../api/mcp.mjs'
 import serverCard from '../public/.well-known/mcp/server-card.json' with {type:'json'}
 import {wantsMarkdown,pageMarkdown,markdownTokens} from './markdown.mjs'
-import {runtimeHeaders} from './runtime-headers.mjs'
 
 const safeJson=value=>JSON.stringify(value).replace(/</g,'\\u003c').replace(/\u2028/g,'\\u2028').replace(/\u2029/g,'\\u2029')
 const xmlEscape=value=>value.replace(/[<>&"']/g,char=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&apos;'})[char])
@@ -125,8 +124,6 @@ export default {async fetch(request,env){
   const response=await handleRequest(request,env)
   const secured=new Response(response.body,response)
   for(const {key,value} of deploymentConfig.headers[0].headers)secured.headers.set(key,value)
-  const runtime=runtimeHeaders(new URL(request.url).pathname)
-  if(runtime)secured.headers.set('Content-Security-Policy',runtime)
   return secured
  }catch{
   console.error(JSON.stringify({event:'request_failed'}))
