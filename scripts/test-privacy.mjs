@@ -23,6 +23,7 @@ try{
   assert.ok(!html.includes('حتى تحذفها أو تحذف حسابك'),'Members cannot delete single contributions themselves')
   assert.ok(!html.includes('إلا بعد أن تضغط عليها'),'Embedded YouTube players load without a click')
   for(const text of ['youtube-nocookie.com','الاسم والصورة من حساب Google'])assert.ok(html.includes(text),text)
+  assert.ok(!html.includes('مكان الحفظ'),'The data table stays short; locations live in the services list')
  })
 
  await test('Privacy: listed publicly and linked from the footer',()=>{
