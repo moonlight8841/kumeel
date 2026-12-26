@@ -23,6 +23,7 @@ export const dataCollected:{what:string;why:string;kept:string}[]=[
  {what:'المساهمات والتعليقات والاسم الظاهر',why:'مراجعتها ونشرها في المجتمع إن قُبلت.',kept:'حتى تحذف حسابك أو تطلب حذفها بالبريد.'},
  {what:'طلب المعلم ومؤهلاته',why:'مراجعة الطلب ونشر صفحتك التعريفية.',kept:'حتى تحذف حسابك.'},
  {what:'رسائل المجلس',why:'المحادثة المباشرة بين الأعضاء.',kept:'حتى تحذف حسابك.'},
+ {what:'أسئلتك للمرصد',why:'مراجعتها والإجابة عنها علنًا في مرصد الأفكار.',kept:'حتى تحذف حسابك.'},
  {what:'أسئلة محاور الكتابات',why:'الرد على سؤالك من كتابات الموقع.',kept:'لا نحفظ نصها.'},
  {what:'بصمة مشفّرة لعنوان IP',why:'منع الإفراط في استخدام المحاور.',kept:'لم تُحدَّد مدة لحذفها بعد، ولا تكشف عنوانك.'},
 ]
@@ -33,14 +34,14 @@ export function hasConsent(user:MaybeUser):boolean{return typeof user?.user_meta
 export function consentMetadata(now:Date):{privacy_consent_at:string;privacy_version:string}{return {privacy_consent_at:now.toISOString(),privacy_version:POLICY_VERSION}}
 
 type ExportUser={id:string;email?:string;created_at?:string;user_metadata?:Record<string,unknown>;identities?:{provider:string}[]}
-type ExportRows={submissions:unknown[];comments:unknown[];writingResponses:unknown[];teacherApplication:unknown|null}
+type ExportRows={submissions:unknown[];comments:unknown[];writingResponses:unknown[];teacherApplication:unknown|null;questions?:unknown[]}
 // The PDPL right of access: everything the member can see about themselves, in one portable file.
 export function buildExport(user:ExportUser,rows:ExportRows,now:Date){
  return {
   exported_at:now.toISOString(),policy_version:POLICY_VERSION,
   account:{id:user.id,email:user.email??null,created_at:user.created_at??null,consent:user.user_metadata?.privacy_consent_at??null,
    profile:user.user_metadata??{},sign_in_providers:(user.identities??[]).map(i=>i.provider)},
-  submissions:rows.submissions,comments:rows.comments,writing_responses:rows.writingResponses,teacher_application:rows.teacherApplication,
+  submissions:rows.submissions,comments:rows.comments,writing_responses:rows.writingResponses,teacher_application:rows.teacherApplication,questions:rows.questions??[],
   not_included:`رسائل المجلس محفوظة لدى Stream؛ اطلبها بالبريد ${PRIVACY_EMAIL}.`,
  }
 }

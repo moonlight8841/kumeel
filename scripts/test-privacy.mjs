@@ -79,7 +79,7 @@ try{
   const out=privacy.buildExport(user,{submissions:[1],comments:[2],writingResponses:[3],teacherApplication:null},new Date('2026-12-27T00:00:00Z'))
   assert.deepEqual(out,{exported_at:'2026-12-27T00:00:00.000Z',policy_version:'2026-12-27',
    account:{id:'u1',email:'a@b.c',created_at:'x',consent:'t',profile:{privacy_consent_at:'t',full_name:'سارة',avatar_url:'https://g/a.png'},sign_in_providers:['google']},
-   submissions:[1],comments:[2],writing_responses:[3],teacher_application:null,
+   submissions:[1],comments:[2],writing_responses:[3],teacher_application:null,questions:[],
    not_included:'رسائل المجلس محفوظة لدى Stream؛ اطلبها بالبريد kumeelalnahab@gmail.com.'})
   assert.deepEqual(privacy.buildExport({id:'u2'},{submissions:[],comments:[],writingResponses:[],teacherApplication:null},new Date(0)).account,{id:'u2',email:null,created_at:null,consent:null,profile:{},sign_in_providers:[]})
  })

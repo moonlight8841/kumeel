@@ -4,6 +4,7 @@ import { type Content, type Idea } from '../content'
 import {Salon} from './Salon'
 import {AssumptionLab} from './AssumptionLab'
 import {MindPlay} from './MindPlay'
+import {PublicAnswers} from './PublicAnswers'
 
 export function ThoughtSpace({ content, section = 'all' }: { content: Content; section?: 'all' | 'observatory' | 'salon' }) {
   const [filter, setFilter] = useState('الكل')
@@ -19,6 +20,7 @@ export function ThoughtSpace({ content, section = 'all' }: { content: Content; s
       {!ideas.some(i => filter === 'الكل' || filter === i.kind) && <L.div className="empty"><L.h3>هذه المساحة تنتظر فكرتها الأولى.</L.h3><L.p>تُضاف الأفكار من دفتر التحرير.</L.p></L.div>}
       <L.div className="visual-lessons"><L.div className="section-heading"><L.div><L.h3>حكمة تُرى، وفكرة تُشرح.</L.h3><L.p className="explore-intro">كل صورة تحمل معنى، وكل فيديو يفتح بابًا للفهم.</L.p></L.div></L.div>{media.length ? <L.div className="lesson-list">{media.map(item => <L.article className="lesson-item" key={item.id}><L.a href={`/media/${encodeURIComponent(item.id)}`}>{item.type === 'صورة' ? <L.img src={item.url} alt={item.description || item.title} loading="lazy" /> : <L.div className="lesson-video-preview">{item.thumbnail && <L.img src={item.thumbnail} alt="" loading="lazy" />}<L.span aria-hidden="true">▷</L.span><L.span>افتح الدرس المرئي</L.span></L.div>}<L.span className="category">{item.purpose}</L.span><L.h3>{item.title}</L.h3></L.a><L.p>{item.description}</L.p>{item.source && <L.small>المصدر: {item.source}</L.small>}</L.article>)}</L.div> : <L.div className="media-empty"><L.h3>المعنى قبل الصورة.</L.h3><L.p>ستظهر هنا بطاقات الحكمة والدروس المرئية بعد إضافتها مع وصفها ومصدرها من دفتر التحرير.</L.p></L.div>}</L.div>
       <AssumptionLab ideas={ideas} selected={practice}/>
+      <L.section className="observatory-answers" aria-labelledby="answers-title"><L.div className="section-heading"><L.div><L.h3 id="answers-title">أسئلة القرّاء وأجوبتها</L.h3><L.p className="explore-intro">سؤال من قارئ، وجواب من كميل أمام الجميع. اسأل سؤالك من أسفل أي صفحة أو من صفحة الفكرة نفسها.</L.p></L.div></L.div><PublicAnswers ideaId={null} limit={6} showIdeaLink/></L.section>
 
     </L.section>}
     {section !== 'observatory' && <Salon content={content} />}

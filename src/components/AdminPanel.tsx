@@ -1,5 +1,6 @@
 import {TeacherReview} from './Teachers'
 import {CommunityReview} from './CommunityReview'
+import {QuestionReview} from './QuestionReview'
 import {IdeaEngine} from './IdeaEngine'
 import {useCallback,useEffect,useState} from 'react'
 import {validOwnerDraft as validContent,type OwnerDraft as Content} from '../lib/translations'
@@ -83,6 +84,7 @@ export function AdminPanel({content,revision,draft=false,onSave,onPublish}:Props
     {!allowed?<p className="admin-gate">سجّل الدخول بحساب يملك صلاحية الإدارة لفتح أدوات التحرير. تسجيل الحساب وحده لا يمنح صلاحيات.</p>:<div className="admin-panel-body">
      {tab==='overview'&&<AdminOverview content={content} revision={revision} draft={draft} go={go}/>}
      {tab==='teachers'&&authorized&&<TeacherReview/>}
+     {tab==='questions'&&authorized&&<QuestionReview/>}
      {tab==='community'&&authorized&&<CommunityReview/>}
      {tab==='engine'&&<IdeaEngine content={content} save={commit}/>}
      {tab==='assist'&&<AdminAssist content={content} save={commit}/>}

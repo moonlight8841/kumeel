@@ -18,6 +18,7 @@ import {TextDocument} from './TextDocument'
 import {PrivacyPolicy} from './PrivacyPolicy'
 import {JourneyCrumb,NextStation} from './JourneyNav'
 import {StationPage} from './StationPage'
+import {IdeaDialogue} from './IdeaDialogue'
 import {resolveLocalePath} from '../lib/i18n'
 
 function Video({ url, title }: { url: string; title: string }) {
@@ -50,6 +51,7 @@ export function PublicationPage({ content, info }: { content: Content; info: Pag
       {text && <L.div className="publication-text"><TextDocument text={text} format={info.writing?.format}/></L.div>}
       {info.idea?.counterpoint && <L.aside className="publication-counterpoint"><L.h2>اعتراض يستحق الإنصاف</L.h2><L.p>{info.idea.counterpoint}</L.p></L.aside>}
       {info.idea?.question && <L.aside className="publication-question"><L.h2>السؤال لك الآن</L.h2><L.p>{info.idea.question}</L.p><L.a className="text-link" href={`/observatory?idea=${encodeURIComponent(info.idea.id)}#assumption-lab`}>اختبر موقفك في مختبر الافتراضات ←</L.a></L.aside>}
+      {info.idea && <IdeaDialogue ideaId={info.idea.id}/>}
       {(info.idea?.source || info.idea?.sourceUrl) && <L.p className="publication-source">المصدر: {info.idea.source}{info.idea.sourceUrl && <> · <L.a href={info.idea.sourceUrl} target="_blank" rel="noopener noreferrer">اقرأ المصدر ↗</L.a></>}</L.p>}
       <L.div className="publication-actions"><L.button className="text-link" onClick={copyLink}>انسخ رابط الفكرة</L.button><L.a className="text-link" href="/salon">أكمل السؤال في مجلس الحوار ←</L.a></L.div><L.p role="status" className="sample-note">{message}</L.p>
     </L.article>}

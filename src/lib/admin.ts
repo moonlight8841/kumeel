@@ -4,7 +4,7 @@ import {booksFor} from '../books'
 import {isStarterWriting} from './publication'
 
 const n=(value:number)=>value.toLocaleString('ar-SA')
-export type AdminTab='music'|'teachers'|'overview'|'writings'|'thoughts'|'learning'|'books'|'community'|'engine'|'assist'|'settings'|'arrange'|'publish'|'backup'
+export type AdminTab='questions'|'music'|'teachers'|'overview'|'writings'|'thoughts'|'learning'|'books'|'community'|'engine'|'assist'|'settings'|'arrange'|'publish'|'backup'
 export type AdminNavItem={key:AdminTab;label:string;icon:string;hint:string;ownerOnly?:boolean}
 export type AdminNavGroup={label:string;items:AdminNavItem[]}
 
@@ -18,6 +18,7 @@ export const adminNav:AdminNavGroup[]=[
   {key:'books',label:'مكتبة الكتب',icon:'▤',hint:'الكتب وملفاتها وترتيبها'},
  ]},
  {label:'الإبداع والمجتمع',items:[
+  {key:'questions',label:'أسئلة القرّاء',icon:'؟',hint:'أجب عن أسئلة القرّاء أمام الجميع في المرصد',ownerOnly:true},
   {key:'community',label:'مراجعة المجتمع',icon:'☰',hint:'مساهمات الأعضاء قبل النشر',ownerOnly:true},
   {key:'teachers',label:'مجلس التعلّم',icon:'❖',hint:'مراجعة طلبات المعلمين واعتماد صفحاتهم',ownerOnly:true},
   {key:'engine',label:'مصنع الأفكار',icon:'✦',hint:'توليد مسودات أفكار جديدة'},
