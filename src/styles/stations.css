@@ -95,3 +95,4 @@
   .next-station > a:hover, .station-sections-grid a:hover, .home-stations-grid a:hover { transform: none; }
 }
 .next-station .text-link { border: 0; padding: 0; }
+.idea-source { display: block; margin-top: var(--space-2); font-size: var(--text-xs, 12px); color: var(--color-text-muted); }
