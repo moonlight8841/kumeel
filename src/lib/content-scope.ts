@@ -19,6 +19,10 @@ function scopeArabicContent(content:Content,path:string,now=Date.now()):Content{
  content=readerContent(content)
  const base:Content={bio:content.bio,site:content.site,writings:[],media:[],ideas:[],sessions:[],books:[]}
  if(p==='/')return {...base,writings:sortedWritings(content.writings).slice(0,2),ideas:(content.ideas??[]).slice(0,1),sessions:[...(content.sessions??[])].filter(s=>!s.cancelled&&Date.parse(s.startsAt)+s.durationMinutes*60000>now).sort((a,b)=>Date.parse(a.startsAt)-Date.parse(b.startsAt)).slice(0,1)}
+ // Station pages feature one live item each (see StationPage).
+ if(p==='/read')return {...base,writings:sortedWritings(content.writings).slice(0,1)}
+ if(p==='/think')return {...base,ideas:(content.ideas??[]).filter(i=>!i.sample).slice(0,1)}
+ if(p==='/talk')return {...base,sessions:content.sessions}
  if(p==='/writings')return {...base,writings:content.writings}
  if(p.startsWith('/writings/'))return {...base,writings:content.writings.filter(w=>`/writings/${encodeURIComponent(w.id)}`===p)}
  if(p==='/observatory')return {...base,ideas:content.ideas,media:content.media,quiz:content.quiz}

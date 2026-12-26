@@ -1,4 +1,4 @@
-export type SectionKey = 'music' | 'hero' | 'story' | 'writings' | 'explore' | 'observatory' | 'salon' | 'teachers' | 'library' | 'quote' | 'contact'
+export type SectionKey = 'music' | 'stations' | 'hero' | 'story' | 'writings' | 'explore' | 'observatory' | 'salon' | 'teachers' | 'library' | 'quote' | 'contact'
 import {validMusic,type MusicTrack} from './lib/music'
 export const siteThemes = [
   { key: 'olive', label: 'ورقي دافئ', note: 'الهوية الأصلية: ورق عتيق وحبر طيني', swatches: ['#f7f1e6', '#944b38', '#42352e'] },
@@ -20,7 +20,7 @@ export const defaultSite: SiteSettings = {
   contactTitle: 'لنفتح بابًا لفكرة جديدة.', email: 'kumeelalnahab@gmail.com', tiktok: 'kumeelalnahab', whatsapp: '966558232644',
   showEmail: true, showTiktok: true, showWhatsapp: true, theme: 'olive',
   sections: [
-    { key: 'hero', label: 'الرئيسية', visible: true }, { key: 'story', label: 'من هو كميل؟', visible: true },
+    { key: 'hero', label: 'الرئيسية', visible: true }, { key: 'stations', label: 'اختر رحلتك', visible: true }, { key: 'story', label: 'من هو كميل؟', visible: true },
     { key: 'writings', label: 'كتاباتي', visible: true }, { key: 'explore', label: 'اكتشف', visible: true },
     { key: 'observatory', label: 'مرصد الأفكار', visible: true }, { key: 'salon', label: 'مجلس الحوار', visible: true },
     { key: 'teachers', label: 'مجلس التعلّم', visible: true }, { key: 'library', label: 'مكتبة الكتب', visible: true },
@@ -30,7 +30,7 @@ export const defaultSite: SiteSettings = {
 }
 // Sections added after launch. Stored settings may predate them, so they are
 // optional in validation and inserted next to their default neighbour on read.
-export const laterSections:SectionKey[]=['library','teachers','music']
+export const laterSections:SectionKey[]=['library','teachers','music','stations']
 export function withLibrary(site:SiteSettings):SiteSettings{
  let sections=[...site.sections]
  for(const key of laterSections){
