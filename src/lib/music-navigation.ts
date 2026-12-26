@@ -5,7 +5,7 @@ import {resolvePublishedTranslations} from './localized-content'
 
 export function musicNavigationPath(path:string){
  const r=resolveLocalePath(path)
- return r.supported&&!['/admin','/member'].includes(r.path)&&!r.path.startsWith('/api/')&&(/^\/(music|about|writings|observatory|salon|teachers|community|library|explore)$/.test(r.path)||r.path==='/'||/^\/(writings|ideas|media|library)\/[^/]+$/.test(r.path))
+ return r.supported&&!['/admin','/member'].includes(r.path)&&!r.path.startsWith('/api/')&&(/^\/(music|about|writings|observatory|salon|teachers|community|library|explore|read|think|talk)$/.test(r.path)||r.path==='/'||/^\/(writings|ideas|media|library)\/[^/]+$/.test(r.path))
 }
 // Fetch the destination's scoped public bootstrap data. Keep the existing player DOM alive.
 export function useMusicNavigation(enabled:boolean,onNavigate:(content:Content,path:string)=>void){
