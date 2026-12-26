@@ -13,20 +13,16 @@
     "test:auth": "node scripts/test-password-recovery.mjs && node scripts/test-book-upload.mjs",
     "deploy:cloudflare": "npm run verify && wrangler deploy --minify",
     "dev": "vite",
-    "build": "tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs && node scripts/agent-skills.mjs && node scripts/copy-pyodide.mjs",
+    "build": "tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs && node scripts/agent-skills.mjs",
     "lint": "eslint .",
     "preview": "vite preview",
-    "test": "npm run build && node scripts/test-platform.mjs && node scripts/test-i18n.mjs && node scripts/test-translations.mjs && node scripts/test-design.mjs && node scripts/test-reflection.mjs && node scripts/test-lab.mjs && node scripts/test-salon.mjs && node scripts/test-teachers.mjs && node scripts/test-generate-idea.mjs && node scripts/test-edit-assist.mjs && node scripts/test-chat.mjs && node scripts/test-a2a.mjs && node scripts/test-mcp.mjs && node scripts/test-stream-chat.mjs && node scripts/test-privacy.mjs && node scripts/test-code-lab.mjs"
+    "test": "npm run build && node scripts/test-platform.mjs && node scripts/test-i18n.mjs && node scripts/test-translations.mjs && node scripts/test-design.mjs && node scripts/test-reflection.mjs && node scripts/test-lab.mjs && node scripts/test-salon.mjs && node scripts/test-teachers.mjs && node scripts/test-generate-idea.mjs && node scripts/test-edit-assist.mjs && node scripts/test-chat.mjs && node scripts/test-a2a.mjs && node scripts/test-mcp.mjs && node scripts/test-stream-chat.mjs && node scripts/test-privacy.mjs"
   },
   "dependencies": {
-    "@codemirror/lang-javascript": "6.2.5",
-    "@codemirror/lang-python": "6.2.1",
     "@google/generative-ai": "^0.24.1",
     "@stream-io/video-client": "1.61.1",
     "@stream-io/video-react-bindings": "1.20.5",
     "@supabase/supabase-js": "2.115.0",
-    "codemirror": "6.0.2",
-    "pyodide": "314.0.8",
     "qrcode": "1.5.4",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
