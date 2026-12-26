@@ -25,14 +25,27 @@ export function cleanName(value){
  return name.length>=2&&name.length<=40&&!/[<>\p{Cc}\p{Cf}]/u.test(name)&&/\p{L}/u.test(name)?name:null
 }
 
-async function verifyMember({authorization,fetcher,config=supabaseConfig}){
+async function verifyMember({authorization,fetcher,config=supabaseConfig,accountOnly=false}){
  if(typeof authorization!=='string'||!/^Bearer [A-Za-z0-9_.-]{20,6000}$/.test(authorization))return {status:401,error:'سجّل الدخول لتنضم إلى المجلس.'}
  const response=await fetcher(`${config.url}/auth/v1/user`,{headers:{apikey:config.publishableKey,Authorization:authorization},signal:AbortSignal.timeout(8000)})
  if(!response.ok)return {status:401,error:'انتهت جلسة الدخول. سجّل الدخول مجددًا.'}
  const user=await response.json()
  if(typeof user?.id!=='string'||!/^[0-9a-f-]{36}$/i.test(user.id))return {status:401,error:'انتهت جلسة الدخول. سجّل الدخول مجددًا.'}
+ if(accountOnly)return {user}
  if(!user.email_confirmed_at)return {status:403,error:'أكّد بريدك الإلكتروني أولًا لتنضم إلى المجلس.'}
+ // Mirrors hasConsent in src/lib/privacy.ts: consent is recorded once per account.
+ if(typeof user.user_metadata?.privacy_consent_at!=='string')return {status:403,error:'وافق على سياسة الخصوصية من مساحة العضو أولًا.'}
  return {user}
+}
+
+async function deleteStreamUser({user,env,fetcher,clock}){
+ try{
+  const server=await signJwt({server:true,iat:Math.floor(clock()/1000)-60},env.STREAM_API_SECRET)
+  const response=await fetcher(`${STREAM_BASE}/users/delete?api_key=${encodeURIComponent(env.STREAM_API_KEY)}`,{method:'POST',headers:{Authorization:server,'Stream-Auth-Type':'jwt','Content-Type':'application/json'},body:JSON.stringify({user_ids:[user.id],user:'hard',messages:'hard'}),signal:AbortSignal.timeout(8000)})
+  if(response.ok)return true
+  console.error('stream user delete failed',user.id,response.status)
+ }catch(error){console.error('stream user delete failed',user.id,error?.name)}
+ return false
 }
 
 export function createHandler({fetcher=fetch,env=process.env,clock=Date.now,limits=recent}={}){return async(req,res)=>{
@@ -40,10 +53,14 @@ export function createHandler({fetcher=fetch,env=process.env,clock=Date.now,limi
  if(req.method!=='POST'){res.setHeader('Allow','POST');return fail(405,'استخدم طلب POST.')}
  if(!env.STREAM_API_KEY||!env.STREAM_API_SECRET)return fail(503,'لم تُفعَّل الدردشة على الخادم بعد.')
  try{
-  const member=await verifyMember({authorization:req.headers?.authorization,fetcher})
+  const body=parseBody(req)
+  const removing=body?.action==='delete'
+  const member=await verifyMember({authorization:req.headers?.authorization,fetcher,accountOnly:removing})
   if(!member.user)return fail(member.status,member.error)
   const {user}=member
-  const name=cleanName(parseBody(req)?.name)
+  // Account deletion: best effort, so a Stream outage never blocks the member's right to erasure.
+  if(removing)return res.status(200).json({success:true,data:{deleted:await deleteStreamUser({user,env,fetcher,clock})}})
+  const name=cleanName(body?.name)
   if(!name)return fail(400,'اختر اسمًا يظهر في المجلس من ٢ إلى ٤٠ حرفًا.')
   const time=clock(),hits=limits.get(user.id)?.filter(t=>time-t<60_000)??[]
   if(hits.length>=6){res.setHeader('Retry-After','60');return fail(429,'محاولات كثيرة. انتظر دقيقة ثم أعد المحاولة.')}

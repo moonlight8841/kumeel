@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import {test} from 'node:test'
+import {createHmac} from 'node:crypto'
 import {createHandler,buildCorpus,visitorKey,validMessages,takeQuota,LIMITS} from '../api/chat.mjs'
 
 const secret='s'.repeat(40)
@@ -50,6 +51,17 @@ await test('Chat: history is trimmed and always opens with the reader',async()=>
  assert.equal(long[0].role,'model')
  const r=await run({body:{messages:long}})
  assert.equal(r.statusCode,200);assert.equal(r.seen.messages[0].role,'user');assert.equal(r.seen.messages.at(-1).text,'الأخير')
+})
+
+await test('Chat: the model receives only message text, never the IP or visitor key',async()=>{
+ const r=await run({headers:{'x-forwarded-for':'203.0.113.7','cookie':'sb-access-token=secret','authorization':'Bearer reader@example.com'}})
+ assert.equal(r.statusCode,200)
+ // env is server configuration (the API key lives there); only messages, corpus and locale shape the prompt.
+ const {env:_server,...prompt}=r.seen
+ assert.deepEqual(Object.keys(prompt).sort(),['corpus','locale','messages'])
+ const sent=JSON.stringify(prompt)
+ for(const leak of ['203.0.113.7','sb-access-token','reader@example.com',secret])assert.ok(!sent.includes(leak),`model input leaks ${leak}`)
+ assert.ok(!sent.includes(createHmac('sha256',secret).update('203.0.113.7').digest('hex')),'model input leaks the visitor key')
 })
 
 await test('Chat: corpus keeps only public material',()=>{

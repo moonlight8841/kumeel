@@ -15,6 +15,7 @@ import type { PageInfo } from '../lib/pages'
 import { ThoughtSpace } from './ThoughtSpace'
 import { BookLibrary } from './BookLibrary'
 import {TextDocument} from './TextDocument'
+import {PrivacyPolicy} from './PrivacyPolicy'
 
 function Video({ url, title }: { url: string; title: string }) {
   const [error, setError] = useState(false)
@@ -32,6 +33,7 @@ export function PublicationPage({ content, info }: { content: Content; info: Pag
     {info.kind==='teachers'&&<Teachers/>}
     {info.kind==='community'&&<CommunityPage/>}
     {info.kind==='member'&&<MemberSpace/>}
+    {info.kind==='privacy'&&<PrivacyPolicy/>}
     {info.kind==='explore'&&<Explore content={content}/>}
     {info.kind==='writings'&&<WritingsIndex content={content}/>}
     {info.kind === 'observatory' && <ThoughtSpace content={content} section="observatory" />}
