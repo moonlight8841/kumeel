@@ -16,8 +16,8 @@ export function PrivacyPolicy(){
   <L.section className="about-purpose"><L.h2>ما نجمعه ولماذا</L.h2>
    <L.p>تصفّح الموقع وقراءته لا يتطلبان أي بيانات شخصية. نجمع البيانات فقط حين تنشئ حسابًا أو تكتب أو تشارك:</L.p>
    <L.div className="privacy-table-wrap"><L.table className="privacy-table">
-    <L.thead><L.tr><L.th scope="col">البيانات</L.th><L.th scope="col">الغرض</L.th><L.th scope="col">مكان الحفظ</L.th><L.th scope="col">مدة الحفظ</L.th></L.tr></L.thead>
-    <L.tbody>{dataCollected.map(d=><L.tr key={d.what}><L.td>{d.what}</L.td><L.td>{d.why}</L.td><L.td>{d.where}</L.td><L.td>{d.kept}</L.td></L.tr>)}</L.tbody>
+    <L.thead><L.tr><L.th scope="col">البيانات</L.th><L.th scope="col">الغرض</L.th><L.th scope="col">مدة الحفظ</L.th></L.tr></L.thead>
+    <L.tbody>{dataCollected.map(d=><L.tr key={d.what}><L.td>{d.what}</L.td><L.td>{d.why}</L.td><L.td>{d.kept}</L.td></L.tr>)}</L.tbody>
    </L.table></L.div>
    <L.p>أساس المعالجة موافقتك الصريحة التي تعطيها عند إنشاء الحساب، ويمكنك سحبها في أي وقت بحذف حسابك.</L.p>
   </L.section>
