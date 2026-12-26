@@ -65,4 +65,21 @@ try{
    assert.equal(arabic,null,`${p}: ${arabic?.slice(0,4).join(' | ')}`)
   }
  })
+ const {withLibrary,validSite,defaultSite}=await server.ssrLoadModule('/src/site.ts')
+
+ await test('Stations: a home saved before stations existed gains them right after the hero',()=>{
+  const live=['hero','story','writings','explore','observatory','salon','quote','contact'].map(key=>({key,label:key,visible:true}))
+  const site={...defaultSite,sections:live}
+  assert.ok(validSite(site),'The owner\'s stored settings stay valid')
+  const upgraded=withLibrary(site)
+  assert.equal(upgraded.sections[1].key,'stations')
+  assert.ok(validSite(upgraded))
+ })
+
+ await test('Stations: the home page offers the three journeys',()=>{
+  const html=render(initialContent,'/')
+  const block=html.slice(html.indexOf('class="home-stations'),html.indexOf('</section>',html.indexOf('class="home-stations')))
+  for(const href of ['/read','/think','/talk'])assert.ok(block.includes(`href="${href}"`),href)
+  assert.ok(block.includes('اختر رحلتك'))
+ })
 }finally{await server.close()}
