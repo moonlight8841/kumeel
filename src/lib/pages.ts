@@ -5,7 +5,7 @@ import {resolveLocalePath,localePath,messages} from './i18n'
 import {englishText} from './locale-ui'
 import {englishContent} from './english-content'
 
-export type PageInfo = { path: string; kind: 'music' | 'privacy' | 'teachers' | 'community' | 'member' | 'admin' | 'home' | 'about' | 'observatory' | 'salon' | 'library' | 'book' | 'idea' | 'writing' | 'writings' | 'explore' | 'media' | 'missing'; title: string; description: string; noindex: boolean; idea?: Idea; writing?: Writing; media?: Media; book?:Book }
+export type PageInfo = { path: string; kind: 'music' | 'privacy' | 'lab' | 'teachers' | 'community' | 'member' | 'admin' | 'home' | 'about' | 'observatory' | 'salon' | 'library' | 'book' | 'idea' | 'writing' | 'writings' | 'explore' | 'media' | 'missing'; title: string; description: string; noindex: boolean; idea?: Idea; writing?: Writing; media?: Media; book?:Book }
 export const ownerName = 'كميل ال نهاب'
 const excerpt = (text: string) => text.replace(/\s+/g, ' ').trim().slice(0, 160)
 export function pageInfo(content: Content, pathname = '/'): PageInfo {
@@ -33,6 +33,7 @@ function arabicPageInfo(content: Content, pathname = '/'): PageInfo {
   if (path === '/') return { ...page('home', 'الفلسفة والعلم والحوار', 'كميل ال نهاب — Kumeel Al Nahab. مساحة شخصية للكتابات والتأملات في الفلسفة والعلم والثقافة والحوار.'), title: `${ownerName} | الفلسفة والعلم والحوار` }
   if (path === '/explore') return page('explore','اكتشف','قراءات وتجارب علمية وثقافية في منصة كميل.')
   if (path === '/writings') return page('writings','الكتابات والتأملات','كتابات كميل ال نهاب في الفلسفة والعلم والثقافة والتأمل والشعر.')
+  if (path === '/lab') return page('lab','مختبر البرمجة والهندسة','اكتب كود Python وJavaScript وشغّله مباشرة في متصفحك؛ أمثلة للتعلّم والتجربة في البرمجة والهندسة دون تثبيت أي شيء.')
   if (path === '/privacy') return page('privacy','سياسة الخصوصية','كيف تجمع منصة كميل بياناتك الشخصية وتستخدمها وتحميها، وحقوقك وفق نظام حماية البيانات الشخصية.')
   if (path === '/about') return page('about','من هو كميل ال نهاب؟', content.bio)
   if (path === '/observatory') return page('observatory', 'مرصد الأفكار', 'حكم وتأملات ودروس وتجارب فكرية. ننصف الاعتراض ونبحث عن الدليل مع كميل ال نهاب.')
@@ -68,7 +69,7 @@ export function publicPaths(content: Content): string[] {
 
 }
 function arabicPublicPaths(content: Content): string[] {
-  return ['/', '/music', ...(TEACHERS_PUBLIC?['/teachers']:[]), '/community', '/about', '/privacy', '/observatory', '/salon', '/library', '/writings', '/explore', ...booksFor(content).map(b=>`/library/${b.id}`), ...(content.ideas ?? []).filter(i => !i.sample).map(i => `/ideas/${encodeURIComponent(i.id)}`), ...content.writings.filter(w => !pageInfo(content, `/writings/${encodeURIComponent(w.id)}`).noindex).map(w => `/writings/${encodeURIComponent(w.id)}`), ...content.media.filter(m => m.purpose && m.description?.trim() && !m.url.startsWith('data:')).map(m => `/media/${encodeURIComponent(m.id)}`)]
+  return ['/', '/music', ...(TEACHERS_PUBLIC?['/teachers']:[]), '/community', '/about', '/privacy', '/lab', '/observatory', '/salon', '/library', '/writings', '/explore', ...booksFor(content).map(b=>`/library/${b.id}`), ...(content.ideas ?? []).filter(i => !i.sample).map(i => `/ideas/${encodeURIComponent(i.id)}`), ...content.writings.filter(w => !pageInfo(content, `/writings/${encodeURIComponent(w.id)}`).noindex).map(w => `/writings/${encodeURIComponent(w.id)}`), ...content.media.filter(m => m.purpose && m.description?.trim() && !m.url.startsWith('data:')).map(m => `/media/${encodeURIComponent(m.id)}`)]
 }
 const htmlEscape = (value: string) => value.replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]!)
 const safeJson = (value: unknown) => JSON.stringify(value).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029')
