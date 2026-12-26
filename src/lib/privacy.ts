@@ -7,7 +7,7 @@ export const DELETE_PHRASE='احذف حسابي'
 
 export type Processor={name:string;purpose:string;data:string;location:string}
 export const processors:Processor[]=[
- {name:'Supabase',purpose:'الحسابات وتسجيل الدخول وحفظ المساهمات والتعليقات وطلبات المعلمين.',data:'البريد الإلكتروني وكلمة المرور المشفّرة وما تكتبه في الموقع.',location:'خوادم سحابية قد تقع خارج المملكة.'},
+ {name:'Supabase',purpose:'الحسابات وتسجيل الدخول وحفظ المساهمات والتعليقات وطلبات المعلمين.',data:'البريد الإلكتروني وكلمة المرور المشفّرة وما تكتبه في الموقع.',location:'طوكيو، اليابان.'},
  {name:'Google',purpose:'تسجيل الدخول بحساب Google لمن يختاره.',data:'البريد والاسم والصورة من حساب Google.',location:'خوادم Google خارج المملكة.'},
  {name:'Stream',purpose:'محادثة المجلس المباشرة للأعضاء.',data:'معرّف حسابك والاسم الذي تختاره ورسائلك في المجلس.',location:'الولايات المتحدة.'},
  {name:'Google Gemini',purpose:'توليد ردود محاور الكتابات.',data:'نص الأسئلة التي تكتبها في المحادثة فقط، دون اسم أو بريد.',location:'خوادم Google خارج المملكة.'},
