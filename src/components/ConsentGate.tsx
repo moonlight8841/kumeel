@@ -19,7 +19,8 @@ export function ConsentGate({onAccepted,decline}:{onAccepted:()=>void;decline?:R
   <L.p>نحتاج موافقتك الصريحة قبل أن نحفظ ما تكتبه في مساحة العضو. اقرأ ما نجمعه ولماذا وأين يُحفظ، ثم قرّر.</L.p>
   <L.p><L.a className="text-link" href="/privacy" target="_blank" rel="noopener">اقرأ سياسة الخصوصية ↗</L.a></L.p>
   <L.label className="consent-check"><L.input type="checkbox" checked={agreed} disabled={busy} onChange={e=>setAgreed(e.target.checked)}/><L.span>{CONSENT_LABEL}</L.span></L.label>
-  <L.div className="editor-inline-actions"><L.button className="primary" disabled={!agreed||busy} onClick={accept}>{busy?'جارٍ الحفظ…':'أوافق وأتابع ←'}</L.button>{decline??<L.button className="text-link" disabled={busy} onClick={()=>void supabase.auth.signOut()}>لا أوافق — تسجيل الخروج</L.button>}</L.div>
+  <L.div className="editor-inline-actions"><L.button className="primary" disabled={!agreed||busy} onClick={accept}>{busy?'جارٍ الحفظ…':'أوافق وأتابع ←'}</L.button><L.button className="text-link" disabled={busy} onClick={()=>void supabase.auth.signOut()}>لا أوافق — تسجيل الخروج</L.button></L.div>
+  {decline}
   <L.p role="status" className="privacy-note">{message}</L.p>
  </L.section>
 }
