@@ -43,3 +43,9 @@ The owner wants writing tools like Word or LibreOffice: text size, colour, headi
 ## Left to the builder
 
 - The order and icons of the toolbar buttons, following the admin panel's style.
+
+## Changes during building (after review)
+
+- **Italic is `''text''`** (two single quotes), not `*text*`. A single asterisk is ambiguous next to the bold mark, as in `***`.
+- **Old texts are never reinterpreted.** Every text saved by the visual editor starts with an invisible character (`U+2063`). Only text carrying this marker is displayed in the new format. Everything published before the editor, including community contributions, keeps the old renderer exactly. In the editor it opens with its original meaning: plain text loads as literal text, and the old format keeps only its `##`, lists, quotes and bold.
+- **Shapes the format can't hold are forbidden by the editor itself:** no nested lists, and only paragraphs inside a quote. A line break inside a quote or a lead keeps the block's prefix on every line.
