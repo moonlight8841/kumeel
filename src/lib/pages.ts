@@ -26,12 +26,12 @@ export function pageInfo(content: Content, pathname = '/'): PageInfo {
 function arabicPageInfo(content: Content, pathname = '/'): PageInfo {
   const path = pathname.split('?')[0].replace(/\/+$/, '') || '/'
   const page = (kind: PageInfo['kind'], title: string, description: string, noindex = false): PageInfo => ({ path, kind, title: `${title} | ${ownerName}`, description: excerpt(description), noindex })
-  if (path === '/music') return page('music','الموسيقى والفيديو','مساحة للاستماع والمشاهدة. اختر ما يناسب لحظتك، وابدأ حين ترغب.')
+  if (path === '/music') return page('music','الموسيقى والفيديو','استمع وشاهد مختارات من الموسيقى والمقاطع المرئية في مساحة كميل ال نهاب؛ تصفح المحتوى، وابحث عمّا يناسب لحظتك، ثم واصل الاستماع أثناء تنقلك في الموقع في أي وقت.')
   if (path === '/teachers' && TEACHERS_PUBLIC) return page('teachers','مجلس التعلّم والمعلمون','اكتشف المعلمين وأساليب التعليم في مجتمع كميل.')
   if (path === '/community') return page('community','مجتمع كميل','مساهمات عربية في الفلسفة والعلم والثقافة، ونقاشات تراجعها إدارة منصة كميل قبل النشر.')
   if (path === '/member') return page('member','مساحة العضو','مسودات ومساهمات أعضاء مجتمع كميل.',true)
   if (path === '/admin') return page('admin', 'لوحة الإدارة', 'إدارة محتوى وتصميم منصة كميل ال نهاب.', true)
-  if (path === '/') return { ...page('home', 'الفلسفة والعلم والحوار', 'كميل ال نهاب — Kumeel Al Nahab. مساحة شخصية للكتابات والتأملات في الفلسفة والعلم والثقافة والحوار.'), title: `${ownerName} | الفلسفة والعلم والحوار` }
+  if (path === '/') return { ...page('home', 'الفلسفة والعلم والحوار', 'كميل ال نهاب يشارك كتاباته وتأملاته وأسئلته حول الفلسفة والعلم والثقافة، إلى جانب دروس مرئية وموسيقى ومساحة للحوار والتعلّم واكتشاف أفكار جديدة في موقع واحد.'), title: `${ownerName} | الفلسفة والعلم والحوار` }
   if (path === '/explore') return page('explore','اكتشف','قراءات وتجارب علمية وثقافية في منصة كميل.')
   if (path === '/writings') return page('writings','الكتابات والتأملات','كتابات كميل ال نهاب في الفلسفة والعلم والثقافة والتأمل والشعر.')
   const station=stations.find(s=>s.href===path)
