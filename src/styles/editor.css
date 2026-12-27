@@ -42,6 +42,9 @@ mark.tone-copper { background: var(--tone-copper); }
 .rich-editor-surface ul, .rich-editor-surface ol { padding-inline-start: 1.6em; }
 .rich-editor-surface hr { border: 0; height: 1px; width: 40%; margin: 1.4em auto; background: var(--color-line-strong); }
 .rich-editor-surface a { color: var(--accent); text-decoration: underline; }
-.rich-editor-surface p.is-editor-empty:first-child::before, .rich-editor-surface:empty::before { content: attr(data-placeholder); color: var(--color-text-muted); pointer-events: none; }
 .community-body-field { display: grid; gap: var(--space-2); }
 .community-body-field .rich-editor-surface { min-height: 260px; }
+.rich-tool:disabled { opacity: .4; cursor: default; }
+[dir="rtl"] .rich-tool.is-undo, [dir="rtl"] .rich-tool.is-redo { transform: scaleX(-1); }
+.rich-editor-surface p.is-editor-empty:first-child::before { content: attr(data-placeholder); float: inline-start; height: 0; color: var(--color-text-muted); pointer-events: none; }
+.rich-over { padding: var(--space-2) var(--space-4); color: var(--color-danger, #9b3b2f); font-size: var(--text-sm); }

@@ -1269,5 +1269,10 @@
   "تمييز نحاسي": "Copper highlight",
   "جارٍ تجهيز المحرر…": "Preparing the editor…",
   "نص المساهمة": "Contribution text",
-  "اكتب حجتك هنا…": "Write your argument here…"
+  "اكتب حجتك هنا…": "Write your argument here…",
+  "تمييز بلون": "Highlight colour",
+  "النص أطول من الحد المسموح؛ لن يُحفظ حتى تختصره.": "The text is longer than allowed; it will not be saved until you shorten it.",
+  "الرابط (يبدأ بـ https:// أو / لصفحة داخل الموقع):": "Link (starting with https://, or / for a page on this site):",
+  "الرابط غير مقبول. استخدم https:// أو مسارًا يبدأ بـ /": "That link is not accepted. Use https:// or a path starting with /",
+  "ابدأ الكتابة…": "Start writing…"
 }
