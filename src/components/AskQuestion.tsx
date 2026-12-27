@@ -27,7 +27,7 @@ export function AskQuestion({ideaId}:{ideaId:string|null}){
  const member=Boolean(user?.email_confirmed_at)&&hasConsent(user)
  return <L.div className="ask-question" data-idea={ideaId??''}>
   {!ready?<L.p className="privacy-note" role="status">جارٍ التحقق من حسابك…</L.p>
-  :sent?<L.p className="ask-sent" role="status">وصل سؤالك. سيظهر هنا مع جواب كميل بعد مراجعته. <L.button type="button" className="text-link" onClick={()=>setSent(false)}>اسأل سؤالًا آخر</L.button></L.p>
+  :sent?<L.p className="ask-sent" role="status">{ideaId?'وصل سؤالك. سيظهر هنا مع جواب كميل بعد مراجعته.':'وصل سؤالك. سيظهر مع جواب كميل في مرصد الأفكار بعد مراجعته.'} <L.button type="button" className="text-link" onClick={()=>setSent(false)}>اسأل سؤالًا آخر</L.button></L.p>
   :!member?<L.p className="ask-signin">{user?'وافق على سياسة الخصوصية وأكّد بريدك لتسأل.':'الأسئلة للأعضاء، ليبقى الحوار جادًّا وآمنًا.'} <L.a className="text-link" href="/member">{user?'مساحة العضو ←':'سجّل الدخول لتسأل ←'}</L.a></L.p>
   :<L.form onSubmit={submit}>
    <L.label htmlFor={`ask-${ideaId??'general'}`}>سؤالك</L.label>

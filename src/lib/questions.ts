@@ -2,9 +2,9 @@
 // supabase/migrations/20261227150000_reader_questions.sql (a test keeps them in step).
 import {supabase} from './cloud'
 
-export const QUESTION_MIN=10,QUESTION_MAX=1000,NAME_MIN=2,NAME_MAX=60,ANSWER_MIN=10,ANSWER_MAX=4000
+export const QUESTION_MIN=10,QUESTION_MAX=1000,NAME_MIN=2,NAME_MAX=60,ANSWER_MIN=10,ANSWER_MAX=4000,NOTE_MAX=1000
 export type PublicQuestion={id:string;idea_id:string|null;display_name:string|null;body:string;answer:string;answered_at:string}
-export type Question={id:string;idea_id:string|null;body:string;show_name:boolean;display_name:string|null;status:'pending'|'answered'|'rejected';answer:string;review_note:string;revision:number;created_at:string;answered_at:string|null}
+export type Question={id:string;idea_id:string|null;body:string;show_name:boolean;display_name:string|null;status:'pending'|'answered'|'rejected';answer:string;revision:number;created_at:string;answered_at:string|null}
 
 export const questionStatus:Record<Question['status'],string>={pending:'بانتظار الجواب',answered:'أُجيب ونُشر',rejected:'لم يُنشر'}
 
@@ -18,6 +18,8 @@ export function questionError(error:unknown):string{
  if(m.includes('QUESTION_NAME'))return 'اكتب الاسم الذي تريد إظهاره، أو ألغِ إظهار الاسم.'
  if(m.includes('QUESTION_CONTENT'))return `اكتب سؤالك في ${QUESTION_MIN} إلى ${QUESTION_MAX} حرف.`
  if(m.includes('QUESTION_ANSWER'))return `اكتب الجواب في ${ANSWER_MIN} إلى ${ANSWER_MAX} حرف.`
+ if(m.includes('QUESTION_NOTE'))return `الملاحظة الخاصة حتى ${NOTE_MAX} حرف.`
+ if(m.includes('QUESTION_DECISION'))return 'قرار غير معروف. حدّث الصفحة ثم أعد المحاولة.'
  if(m.includes('COMMUNITY_CONFLICT'))return 'تغيّر هذا السؤال في جلسة أخرى. حدّث القائمة ثم أعد المحاولة.'
  if(m.includes('COMMUNITY_FORBIDDEN'))return 'هذه العملية للمالك فقط، وتتطلب دخولًا بالتحقق الثنائي.'
  return 'تعذّر الاتصال. حاول مجددًا.'

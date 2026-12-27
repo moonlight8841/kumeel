@@ -56,5 +56,5 @@ export function PublicationPage({ content, info }: { content: Content; info: Pag
       <L.div className="publication-actions"><L.button className="text-link" onClick={copyLink}>انسخ رابط الفكرة</L.button><L.a className="text-link" href="/salon">أكمل السؤال في مجلس الحوار ←</L.a></L.div><L.p role="status" className="sample-note">{message}</L.p>
     </L.article>}
     {info.kind === 'missing' && <L.section className="wrap section missing-page"><L.h1>لم نجد هذه الصفحة.</L.h1><L.p>ربما تغيّر الرابط أو لم تُنشر المادة بعد.</L.p><L.a className="primary" href="/observatory">عد إلى مرصد الأفكار</L.a></L.section>}
-  </L.main>{info.kind!=='missing'&&<NextStation path={resolveLocalePath(info.path).path}/>}<ReaderQuestion content={content}/><Newsletter content={content}/><L.div className="wrap publication-contact"><ContactLinks content={content} /></L.div><SiteFooter/></>
+  </L.main>{info.kind!=='missing'&&<NextStation path={resolveLocalePath(info.path).path}/>}{!info.idea&&<ReaderQuestion content={content}/>}<Newsletter content={content}/><L.div className="wrap publication-contact"><ContactLinks content={content} /></L.div><SiteFooter/></>
 }

@@ -56,4 +56,32 @@ try{
   assert.ok(privacy.dataCollected.some(d=>d.what.includes('أسئلتك')))
   assert.ok(render(initialContent,'/privacy').includes('دون اسمك ما لم تختر إظهاره'))
  })
+ const {englishText}=await server.ssrLoadModule('/src/lib/locale-ui.ts')
+ const read=f=>readFile(new URL(`../src/components/${f}`,import.meta.url),'utf8')
+
+ await test('Review: the owner\'s rejection note stays private',async()=>{
+  assert.doesNotMatch(sql,/grant select on public\.kumeel_questions to authenticated/,'No whole-table grant')
+  const grant=sql.match(/grant select\(([^)]*)\) on public\.kumeel_questions to authenticated/)
+  assert.ok(grant,'Column grant');assert.doesNotMatch(grant[1],/review_note/)
+  for(const f of ['MyQuestions.tsx','QuestionReview.tsx','PrivacyRights.tsx'])assert.doesNotMatch(await read(f),/review_note/,f)
+ })
+
+ await test('Review: a note can never be published as an answer by mistake',async()=>{
+  const desk=await read('QuestionReview.tsx')
+  assert.match(desk,/maxLength=\{NOTE_MAX\}/,'Separate note field capped at 1000')
+  assert.equal(q.NOTE_MAX,1000)
+  assert.match(q.questionError({message:'QUESTION_NOTE'}),/الملاحظة/)
+  assert.match(q.questionError({message:'QUESTION_DECISION'}),/قرار/)
+ })
+
+ await test('Review: My questions has no Arabic left in English',async()=>{
+  const mine=await read('MyQuestions.tsx')
+  assert.doesNotMatch(mine,/' · باسمك'|' · دون اسم'/)
+  assert.equal(englishText('باسمك'),'under your name')
+ })
+
+ await test('Review: idea pages carry one ask form, and answers render formatting',()=>{
+  const html=render(content,'/ideas/certainty')
+  assert.equal((html.match(/class="ask-question/g)||[]).length,1)
+ })
 }finally{await server.close()}

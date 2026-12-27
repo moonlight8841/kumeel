@@ -35,6 +35,9 @@ do $$ begin
  exception when check_violation or raise_exception then null; end;
  begin perform public.kumeel_ask_question(null, 'سؤال باسم ظاهر لكنه بلا اسم', true, ''); raise exception 'Named question without a name accepted';
  exception when check_violation or raise_exception then null; end;
+ -- The owner's rejection note is never readable by the questioner.
+ begin perform review_note from public.kumeel_questions; raise exception 'Member reads the private note';
+ exception when insufficient_privilege then null; end;
  -- A member cannot answer.
  begin perform public.kumeel_answer_question(current_setting('kumeel.q1')::uuid, 1, 'answered', 'جواب من غير المالك'); raise exception 'Member answered';
  exception when insufficient_privilege then null; end;

@@ -17,7 +17,7 @@ create table if not exists public.kumeel_questions (
  check(show_name = (display_name is not null))
 );
 create table if not exists public.kumeel_public_questions (
- id uuid primary key references public.kumeel_questions(id),
+ id uuid primary key references public.kumeel_questions(id) on delete cascade,
  idea_id text, display_name text, body text not null, answer text not null,
  answered_at timestamptz not null default now()
 );
@@ -28,7 +28,8 @@ create index if not exists kumeel_public_questions_idea on public.kumeel_public_
 alter table public.kumeel_questions enable row level security;
 alter table public.kumeel_public_questions enable row level security;
 revoke all on public.kumeel_questions,public.kumeel_public_questions from public,anon,authenticated;
-grant select on public.kumeel_questions to authenticated;
+-- review_note is the owner's private note: written through kumeel_answer_question, readable by no client.
+grant select(id,author_id,idea_id,body,show_name,display_name,status,answer,revision,created_at,answered_at) on public.kumeel_questions to authenticated;
 grant select on public.kumeel_public_questions to anon,authenticated;
 drop policy if exists question_private on public.kumeel_questions;
 create policy question_private on public.kumeel_questions for select to authenticated using(author_id=(select auth.uid()) or (select public.kumeel_is_secure_editor()));
