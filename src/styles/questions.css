@@ -1,0 +1,26 @@
+/* Readers' questions and Kumeel's public answers — built on tokens.css. */
+.idea-dialogue { margin-block: var(--space-7) var(--space-4); padding-top: var(--space-5); border-top: 1px solid var(--color-line); }
+.idea-dialogue > h2 { font-size: var(--text-2xl, 34px); }
+.idea-dialogue > p { color: var(--color-text-muted); margin-block: var(--space-2) var(--space-4); }
+.public-answers { display: grid; gap: var(--space-5); margin: var(--space-4) 0; padding: 0; list-style: none; }
+.public-answers > li { display: grid; gap: var(--space-3); }
+.answer-question { margin: 0; padding: var(--space-4) var(--space-5); border-inline-start: 2px solid var(--color-line-strong); background: var(--color-surface); }
+.answer-question p { font-size: var(--text-md); line-height: var(--leading-relaxed); }
+.answer-question footer { margin-top: var(--space-2); font-size: var(--text-sm); color: var(--color-text-muted); }
+.answer-body { padding-inline-start: var(--space-5); }
+.answer-label { display: inline-flex; gap: .4em; margin-bottom: var(--space-2); font-size: var(--text-sm); color: var(--accent); letter-spacing: .02em; }
+.answer-body p { line-height: var(--leading-relaxed); }
+.ask-question { display: grid; gap: var(--space-2); }
+.ask-question form { display: grid; gap: var(--space-2); }
+.ask-question textarea { width: 100%; min-height: 110px; padding: 12px 15px; resize: vertical; }
+.ask-question input:not([type="checkbox"]) { width: 100%; max-width: 360px; padding: 10px 14px; }
+.ask-question .primary { justify-self: start; }
+.ask-sent { padding: var(--space-3) var(--space-4); border-inline-start: 2px solid var(--station-star, var(--accent)); background: var(--color-surface); }
+.ask-error { color: var(--color-danger, #9b3b2f); font-size: var(--text-sm); }
+.reader-question-alt { margin-top: var(--space-3); font-size: var(--text-sm); color: var(--color-text-muted); }
+.observatory-answers { margin-top: var(--space-7); }
+.my-questions { margin-top: var(--space-6); padding-top: var(--space-5); border-top: 1px solid var(--color-line); }
+.my-questions ul { display: grid; gap: var(--space-3); margin-top: var(--space-3); padding: 0; list-style: none; }
+.my-questions li { display: grid; gap: var(--space-1); padding: var(--space-3) var(--space-4); background: var(--color-surface); border-radius: var(--radius-md); }
+.my-questions small { color: var(--color-text-muted); }
+.question-answer textarea { width: 100%; }

@@ -68,7 +68,7 @@ export function ReaderChat(){
     <L.textarea id="chat-input" ref={inputRef} rows={2} maxLength={MAX} value={input} placeholder="اكتب سؤالك…" onChange={e=>setInput(e.target.value)} onKeyDown={e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.nativeEvent.isComposing){e.preventDefault();void send(input)}}}/>
     <L.button className="primary" disabled={busy||!input.trim()} aria-label="إرسال">↑</L.button>
    </L.form>
-   <L.footer className="chat-foot"><L.span>إجابات آلية عبر Gemini وقد تخطئ؛ النص الأصلي هو المرجع. لا نحفظها على الخادم.</L.span><L.span className="privacy-note">تُرسل رسائلك إلى Google Gemini، أو Cloudflare Workers AI احتياطيًا، لتوليد الرد، ولا نحفظ نصها. <L.a href="/privacy">سياسة الخصوصية</L.a></L.span>{messages.length>0&&<L.button onClick={()=>{setMessages([]);setError('')}}>محادثة جديدة</L.button>}</L.footer>
+   <L.footer className="chat-foot"><L.span>إجابات آلية قد تخطئ؛ النص الأصلي هو المرجع. لا نحفظها على الخادم.</L.span><L.span className="privacy-note">تُرسل رسائلك إلى خدمة ذكاء اصطناعي خارجية لتوليد الرد، ولا نحفظ نصها. <L.a href="/privacy">سياسة الخصوصية</L.a></L.span>{messages.length>0&&<L.button onClick={()=>{setMessages([]);setError('')}}>محادثة جديدة</L.button>}</L.footer>
   </L.section>}
  </>
 }

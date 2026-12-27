@@ -16,17 +16,18 @@ export function PrivacyRights({user,onDeleted}:{user:User;onDeleted:()=>void}){
  async function download(){
   setBusy(true);setMessage('')
   try{
-   const [subs,comments,responses,teacher]=await Promise.all([
+   const [subs,comments,responses,teacher,questions]=await Promise.all([
     supabase.from('kumeel_submissions').select('*').eq('author_id',user.id),
     supabase.from('kumeel_community_comments').select('*').eq('author_id',user.id),
     supabase.from('kumeel_writing_responses').select('*').eq('author_id',user.id),
     supabase.from('kumeel_teacher_applications').select('*').eq('user_id',user.id).maybeSingle(),
+    supabase.from('kumeel_questions').select('id,idea_id,body,show_name,display_name,status,answer,created_at,answered_at').eq('author_id',user.id),
    ])
    // Writing responses exist only in the hosted database; elsewhere the table is simply absent.
-   const missingTable=['42P01','PGRST205'].includes(responses.error?.code??'')
-   const error=subs.error??comments.error??(missingTable?null:responses.error)??teacher.error
+   const absent=(e:{code?:string}|null)=>['42P01','PGRST205'].includes(e?.code??'')
+   const error=subs.error??comments.error??(absent(responses.error)?null:responses.error)??teacher.error??(absent(questions.error)?null:questions.error)
    if(error)throw error
-   const data=buildExport(user,{submissions:subs.data??[],comments:comments.data??[],writingResponses:responses.data??[],teacherApplication:teacher.data??null},new Date())
+   const data=buildExport(user,{submissions:subs.data??[],comments:comments.data??[],writingResponses:responses.data??[],teacherApplication:teacher.data??null,questions:questions.data??[]},new Date())
    const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}))
    const link=Object.assign(document.createElement('a'),{href:url,download:'kumeel-my-data.json'})
    link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)
