@@ -28,7 +28,7 @@ The owner wants the Observatory to become a place that "يتخذه العلما�
 ## Out of scope
 
 - Thinkers' contributions, the argument builder, "steelman", and the thinking notebook (stage 2).
-- Converting the existing "سؤال القارئ" (Reader's question) box, which goes through WhatsApp. It stays as it is for now.
+- ~~Converting the existing "سؤال القارئ" (Reader's question) box.~~ **Brought into scope by the owner during building** ("لماذا لا يكون داخل الموقع؟ ويحتفظ العضو بالخيار إذا أراد القدوم إلى الواتس آب", i.e. "why not inside the site, with the member keeping the option of WhatsApp?"): the box sends the question inside the site as a general question (`idea_id` null), with WhatsApp kept as an option. On idea pages it is hidden, so the dialogue form is the only one.
 - Replies to answers, votes or threads, which belong to approach C and were rejected.
 
 ## Anti-goals
