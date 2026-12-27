@@ -2,7 +2,8 @@ import { LoginForm } from './LoginForm'
 import {PasswordResetForm} from './PasswordResetForm'
 import { AdminMfa } from './AdminMfa'
 import authConfig from '../auth-config.json'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { accountChanged } from '../lib/auth-security'
 import type { OwnerDraft as Content } from '../lib/translations'
 import { supabase, isEditor, loadCloudDraft, saveCloudDraft, publishContent, uploadMedia } from '../lib/cloud'
 
@@ -19,12 +20,16 @@ export function CloudPanel({ content, revision, onLoad, onPublish, onAuthorizati
   const [busy, setBusy] = useState(false)
   const [message, setMessage] = useState('')
   const [confirmPublish, setConfirmPublish] = useState(false)
+  const seenAccount=useRef<string|null|undefined>(undefined)
   useEffect(() => {
     let current = true
     if(new URLSearchParams(window.location.search).get('reset')==='1')setRecovering(true)
     const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
       if (!current) return
       if(_event==='PASSWORD_RECOVERY')setRecovering(true)
+      // Returning to the tab re-announces the same session; that must not reset the panel or the idle timer.
+      if(!accountChanged(seenAccount.current,_event,session?.user.id??null))return
+      seenAccount.current=session?.user.id??null
       if (_event === 'SIGNED_IN' && session) { setSessionExpired(false); try { sessionStorage.setItem(`kumeel-idle-${session.user.id}`, String(Date.now())) } catch { /* Optional idle persistence. */ } }
       setUserId(session?.user.id ?? null); setAuthVersion(v => v + 1); setChecking(Boolean(session)); setConfirmPublish(false)
       setAuthorized(false); setMember(false); setVerifiedEmail(false); onAuthorizationChange(false)

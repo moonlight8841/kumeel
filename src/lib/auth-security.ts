@@ -44,3 +44,12 @@ export const tabAuthStorage = {
   try { sessionStorage.removeItem(key); localStorage.removeItem(key) } catch { /* Storage may be disabled. */ }
  },
 }
+
+// Supabase re-announces SIGNED_IN (and TOKEN_REFRESHED) whenever the tab becomes visible again.
+// Only a different account, a sign-out or the very first event may reset account-scoped state.
+export function accountChanged(previous: string | null | undefined, event: string, next: string | null): boolean {
+  if (previous === undefined) return true
+  // Signing out, a two-factor upgrade and password recovery all change what the account may do.
+  if (event === 'SIGNED_OUT' || event === 'MFA_CHALLENGE_VERIFIED' || event === 'PASSWORD_RECOVERY') return true
+  return previous !== next
+}

@@ -10,7 +10,7 @@
     "dev:cloudflare": "node scripts/dev-worker.mjs",
     "verify": "npm run lint && npm run test:auth && npm test && npm run test:release && wrangler deploy --dry-run --minify",
     "test:published": "node scripts/test-published.mjs",
-    "test:auth": "node scripts/test-password-recovery.mjs && node scripts/test-book-upload.mjs",
+    "test:auth": "node scripts/test-password-recovery.mjs && node scripts/test-book-upload.mjs && node scripts/test-tab-return.mjs",
     "deploy:cloudflare": "npm run verify && wrangler deploy --minify",
     "dev": "vite",
     "build": "tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs && node scripts/agent-skills.mjs",
